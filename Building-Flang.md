@@ -67,7 +67,7 @@ cd openmp/runtime
 git checkout release_50
 mkdir build && cd build
 cmake ..
-make`
+make
 sudo make install
 ```
 
