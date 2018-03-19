@@ -76,11 +76,10 @@ The front is a large, monolithic C program.  Functionally, flang is a good compi
 * Missing Fortran 2008 and 2018 features
 * Difficult for new users to engage
 
-### Obscure Options
+### Rework Obscure Option Handling
 
-Flang configuration and options are built on -x flags and x bits.  In the past, this style of option capture was common place, nowadays programmers expect well-named objects.
+Flang configuration and options are built on -x flags and x bits.  In the past, this style of option capture was commonplace; nowadays programmers expect well-named objects.
 
 * Source-code uses x bits instead of meaningful variable names
-* Driver uses obscure -x flags instead of flags with meaningful command-line options
-
+* Command-line uses obscure -x flags instead meaningful command-line options (in flang1 and flang2)
 
