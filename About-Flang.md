@@ -24,7 +24,6 @@ A Windows port has been initiated by the broader Flang community.
 
 ARM Ltd. introduced a Fortran compiler for ARM/HPC based on Flang on November 13, 2017.
 
-### Flang binary releases
 
 
 
