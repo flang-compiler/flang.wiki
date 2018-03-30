@@ -100,7 +100,7 @@ you need to add several additional command-line arguments for CMake:
    cd openmp/runtime
    git checkout release_60
    mkdir build && cd build
-   cmake <your custom options> ..
+   cmake <your custom options> ../..
    make
    sudo make install
    ```
