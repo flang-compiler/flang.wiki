@@ -1,5 +1,14 @@
 # Flang Roadmap and Backlog
 
+## What's New
+
+(10.April.2018)
+The math intrinsic library libpgmath
+has been added and integrated with flang.
+Most math intrinsic functions are faster now.
+The new relaxed math intrinsics are available
+using the new option _-frelaxed-math_.
+
 ## In-flight Projects
 
 The following projects are actively being developed now.
@@ -13,7 +22,7 @@ Often, because flang does not use IRBuilder,
 flang must be updated to match any changes
 in the textual form of LLVM IR or its debug metadata.
 
-Status 19-March-2018:
+Status 10.April.2018:
 The forked llvm and clang (flang-driver) are up-to-date with release 6.0.
 NVIDIA is testing flang + llvm 6.0 to see if old workarounds can be removed
 or if new issues have arisen.
@@ -48,15 +57,11 @@ respectively.
 Clang is being updated to support OpenMP 4.5 TARGET offloading to a GPU.
 A team at NVIDIA is following the Clang model to add offload support to Flang.
 
-### PGM precise/fast/relaxed intrinsics library
+### libpgmath precise/fast/relaxed intrinsics library
 
-PGI is contributing a math intrinsic library.
-As part of that work,
-a patch to llvm to vectorize these intrinsics is being prepared
-for the flang fork of llvm.
-
-TODO: Provide documentation for
-the intrinsic library and llvm vectorization patch.
+Update the flang fork of LLVM
+to generate calls to the vector versions of libpgmath functions.
+This feature will be implemented with -veclib=PGMATH.
 
 ### Windows Port
 
@@ -77,6 +82,12 @@ on a particular issue.
 
 ## Backlog
 
+### libpgmath precise/fast/relaxed intrinsics library
+
+The current version libpgmath supports x86 and OpenPOWER.
+A generic implementation
+that uses libm to implement the math intrinsics would be useful.
+
 ### Fortran 2008 Features
 
 Flang is a fairly complete Fortran 2003 compiler.
@@ -94,7 +105,8 @@ The current priority of the F2008 features is:
 * Coarrays
 * Intrinsics and intrinsics used as initializers
 
-TO DO: Add the full list of 2008 features
+Current implementation status (10.April.2018) of
+[Fortran 2008](https://github.com/flang-compiler/flang/wiki/Fortran-2008).
 
 ### C++ Migration
 
