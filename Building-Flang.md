@@ -106,10 +106,10 @@ you need to add several additional command-line arguments for CMake:
    ```
 
 4. Get the flang source code
-  ```
-  cd where/you/want/to/build
-  git clone https://github.com/flang-compiler/flang.git
-  ```
+    ```
+    cd where/you/want/to/build
+    git clone https://github.com/flang-compiler/flang.git
+    ```
 
 5. Build libpgmath and install it
 
