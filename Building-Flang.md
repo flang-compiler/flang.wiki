@@ -105,25 +105,39 @@ you need to add several additional command-line arguments for CMake:
    sudo make install
    ```
 
-4. Get flang, build and install it
+4. Get the flang source code
+  ```
+  cd where/you/want/to/build
+  git clone https://github.com/flang-compiler/flang.git
+  ```
+
+5. Build libpgmath and install it
+
+    Note that libpgmath on x86 requires
+    a toolchain that understands AVX-512 instructions,
+    such as gcc 7.2.
+
+    For example, you might add custom options similar to these:
+    ```
+    -DCMAKE_CXX_COMPILER=<GCC_PREFIX>/bin/g++
+    -DCMAKE_C_COMPILER=<GCC_PREFIX>/bin/gcc
+    ```
+
+    The source for libpgmath is in flang/runtime/libpgmath.
+    ```
+    cd where/you/want/to/build
+    cd flang/runtime/libpgmath
+    mkdir build && cd build
+    cmake <your custom options> ..
+    make
+    sudo make install
+    ```
+
+6. Built flang and install it
    ```
    cd where/you/want/to/build
    git clone https://github.com/flang-compiler/flang.git
    cd flang
-   mkdir build && cd build
-   cmake <your custom options> ..
-   make
-   sudo make install
-   ```
-5. Build libpgmath
-
-   Note that libpgmath on x86 requires
-   a toolchain that understands AVX-512 instructions,\\such as clang 6.0 or gcc 7.2.
-
-   The source for libpgmath is in flang/runtime/libpgmath.
-   ```
-   cd where/you/want/to/build
-   cd flang/runtime/libpgmath
    mkdir build && cd build
    cmake <your custom options> ..
    make
@@ -191,4 +205,3 @@ If the build succeeds, then you can execute the program in the following manner:
 ```
 % ./a.out
 ```
-
