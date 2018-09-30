@@ -3,7 +3,7 @@
 The table below summarizes the status of Fortran debug metadata support in Flang and the Flang-specific version of LLVM.
 
 | *Area* | *Feature* | *Status* | *LLVM IR Metadata* | *DWARF Information* |
---------|-----------|---------|-----------|-----------|
+| :--------| :-----------| :---------| :-----------| :-----------|
 CHARACTER type | CHARACTER type with deferred length | Not Complete | Need to emit !DIStringType(..., stringLength:, stringLengthExpression:) | Need to emit DW_TAG_variable, DW_TAG_string_type, DW_AT_string_length
 Arrays | Explicit array dimensions | Completed | Emit !DIFortranArrayType, !DIFortranSubrange | Emit DW_TAG_variable, DW_TAG_array_type, DW_TAG_subrange_type
 Arrays | Adjustable arrays | Completed | Emit !DIFortranArrayType, !DIFortranSubrange | Emit DW_TAG_variable, DW_TAG_array_type, DW_TAG_subrange_type
