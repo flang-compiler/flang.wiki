@@ -35,7 +35,7 @@ for example, supported in DWARF, but there is no metadata maps to that DWARF.
 The flang fork of llvm implements several extensions for Fortran.
 Work is actively underway on this effort.
 
-TO DO:  Add pointers to the analysis and progress reports.
+[Debug Metadata Plan](https://github.com/flang-compiler/flang/wiki/Flang-Fortran-Debug-Metadata-Plan)
 
 ### Fortran 2008 pointers to inner procedures
 
