@@ -11,13 +11,13 @@ Arrays | Assumed size arrays | Completed | Emit !DIFortranArrayType, !DIFortranS
 Arrays | Assumed shape arrays | Completed | Emit !DIFortranArrayType, !DIFortranSubrange | Emit DW_TAG_variable, DW_TAG_array_type, DW_TAG_subrange_type  | Emitted by Flang LLVM
 Modules | Module variables | Completed | Emit !DIModule, !DIGlobalVariable | Emit DW_TAG_module, DW_TAG_variable | Emitted by Flang LLVM
 Modules | Module imports | Completed | Emit !DIModule, !DIImportedEntity, !DIGlobalVariable | Emit DW_TAG_module, DW_TAG_imported_module, DW_TAG_variable | Emitted by Flang LLVM
-COMMON Blocks | Named common variables | Actively working on | Will emit !DICommonBlock, !DIGlobalVariable | Will emit DW_TAG_common_block, DW_TAG_variable | Emitted by Flang LLVM
-COMMON Blocks | Unnamed common variables | Actively working on | Will emit !DICommonBlock, !DIGlobalVariable | Will emit DW_TAG_common_block, DW_TAG_variable | Emitted by Flang LLVM
+COMMON Blocks | Named common variables | Completed | Emit !DICommonBlock, !DIGlobalVariable | Will emit DW_TAG_common_block, DW_TAG_variable | Emitted by Flang LLVM
+COMMON Blocks | Unnamed common variables | Completed | Emit !DICommonBlock, !DIGlobalVariable | Will emit DW_TAG_common_block, DW_TAG_variable | Emitted by Flang LLVM
 Procedures | Pure procedures | To Do | Need to emit !DISubprogram(…, flags: DIFlagPure) | Need to emit DW_AT_pure
 Procedures | Elemental procedures | To Do | Need to emit !DISubprogram(…, flags: DIFlagElemental) | Need to emit DW_AT_elemental
 Procedures | Recursive procedures | To Do | Need to emit !DISubprogram(…, flags: DIFlagRecursive | Need to emit DW_AT_recursive
 Procedures | Alternate entries | To Do | Need to emit !DIEntryPoint | Need to emit DW_AT_entry_point
-Allocatables, Pointers | Variable metadata | To Do |
+Allocatables, Pointers | Variable metadata | Completed |
 C Interop |  | To Do |
 Finalization |  | To Do |
 Associate | Associate names | To Do |
