@@ -36,13 +36,13 @@ Elemental dummy argument restrictions lifted  | Y
 **Input/Output** |
 Finding a unit when opening a file  | Y
 g0 edit descriptor  | N
-Unlimited format item | N
+Unlimited format item | Y
 Recursive I/O | Y
 **Execution control** |
 The BLOCK construct | N
 Exit statement  | N
 Stop code | Y
-ERROR STOP  | N
+ERROR STOP  | Y
 **Intrinsic procedures for bit processing** |
 Bit sequence comparison | N
 Combined shifting | N
