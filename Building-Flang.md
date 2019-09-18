@@ -94,6 +94,12 @@ Flang supports the following options here: `X86`, `PowerPC` and `AArch64`.
        -DCMAKE_Fortran_COMPILER=$INSTALL_PREFIX/bin/flang \
        -DLLVM_TARGETS_TO_BUILD=X86"
    ```
+   To build flang with OpenMP target offload support (LLVM 7.0 and higher), add
+   ```
+       -DFLANG_OPENMP_GPU_NVIDIA=ON
+   ```
+   to the `CMAKE_OPTIONS`.
+
    Not all variables are used in every build,
    so you may seem some warnings about unused definitions.
  
