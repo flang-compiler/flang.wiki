@@ -82,9 +82,9 @@ on a particular issue.
 
 ### Windows Port
 Many pull requests are queued that enable Flang on Windows.
-These changes have been stalled by the lack of a Contributor License Agreement.
-Now that the CLAs are finished,
-the code owners and developers need to start integrating these patches.
+Now that the project is licensed
+under the new Apache 2.0 with LLVM Exceptions license,
+the code owners and developers can start integrating these patches.
 
 ###  MacOS Port
 The PGI compiler runs on Mac.
