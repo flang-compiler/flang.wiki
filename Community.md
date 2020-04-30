@@ -15,7 +15,7 @@ We have a flang-compiler channel on Slack.
 Slack is invitation only but anyone can join.
 Here's the link:
 
-https://join.slack.com/t/flang-compiler/shared_invite/MjExOTEyMzQ3MjIxLTE0OTk4NzQyNzUtODQzZWEyMjkwYw
+https://join.slack.com/t/flang-compiler/shared_invite/zt-2pcn51lh-VrRQL_YUOkxA_1CEfMGQhw
 
 ## Reporting Bugs
 
