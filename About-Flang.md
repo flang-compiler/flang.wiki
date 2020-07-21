@@ -14,13 +14,16 @@ The goals of Flang are:
 
 The first four of these goals have been largely addressed by the current Flang compiler.
 
-The Flang project team has determined that the last three goals cannot be achieved in a reasonable time with the current code base.
-A new project has been launched, [F18](https://github.com/flang-compiler/f18), to address these issues.
-This project has been adopted by LLVM as its Fortran front-end.
-We are working now to upstream the Flang source to the LLVM monorepo.
+The Flang project team determined that the last three goals could not be achieved in a reasonable time with the current code base.
+A new project (originally called [F18](https://github.com/flang-compiler/f18))
+was announced at EuroLLVM April 17, 2018, to address these issues.
 
-## History of Flang
-The public GitHub repository for Flang was created May 11, 2017.
+This project has been adopted by LLVM as the project's official Fortran front-end.
+In March, 2020, this F18 was upstreamed into the LLVM monorepo in the
+[flang](https://github.com/llvm/llvm-project/tree/master/flang) directory.
+
+# History of Flang
+This public GitHub repository for Flang was created May 11, 2017 for the original Flang.
 In the first year, over 500 commits and 900 tests have been added to the repository.
 Over 1600 commits have been added to the repository since its inception.
 
@@ -32,11 +35,9 @@ A Windows port has been initiated by the broader Flang community.
 
 ARM Ltd. introduced a commercially supported Fortran compiler for ARM/HPC November 13, 2017.
 
-F18, the new front-end for the LLVM Fortran compiler, was announced at EuroLLVM April 17, 2018.
-
-## Fortran 2008 Features
+# Fortran 2008 Features
 Flang is a fairly complete Fortran 2003 compiler.
-Some work has been done to implement features of Fortran 2008 and Fortran 2018.
+Work has been done to implement features of Fortran 2008 and Fortran 2018.
 
 The following Fortran 2008 features have been implemented:
 
@@ -53,21 +54,27 @@ The following Fortran 2008 features have been implemented:
 * Multiple sourced allocations in a single statement
 
 
-The full status of the Fortran 2008 features can be found in the
+The full status of the Fortran 2008 features can be found on the
 [Fortran 2008 Features](https://github.com/flang-compiler/flang/wiki/Fortran-2008) page.
 
 
-## What's New (26.March.2020)
 
-
-
-## OpenMP 4.5 TARGET offload to GPUs and multi-core CPUs
+# OpenMP 4.5 TARGET offload to GPUs and multi-core CPUs
 Flang already implements most of OpenMP 4.5 for multi-core CPUs.
 This functionality is enabled by default with -fopenmp.
 It is implemented on top of the existing pre-4.5 OpenMP runtime API (kmpc).
 
 NVIDIA is following the Clang 7.0 model to add offload support to Flang.
 This support can be enabled by building Flang with _-DFLANG_OPENMP_GPU_NVIDIA=ON_.
+
+# What's New (20.July.2020)
+We've implemented a new process for managing pull requests into this GitHub repository.
+With the relicensing of Flang to the Apache 2.0 license with LLVM exceptions,
+these pull requests no longer require a contributor license agreement.
+
+See the [Community](https://github.com/flang-compiler/flang/wiki/Community)
+page for details on the new pull request process.
+
 
 ## Bug fixes
 We have fixed many Flang issues, and provided other bug fixes:
