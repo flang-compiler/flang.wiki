@@ -21,7 +21,9 @@ The llvm fork, `flang-compiler/llvm`, has been extended to support enhanced
 debug metadata specific to Fortran.  It also may contain bug fixes that
 have been exposed by flang but have not yet been fixed in the llvm repository.
  
-The latest supported LLVM version is 7.0.
+The latest supported LLVM version is 9.0.
+(We're working on a separate process for LLVM 10 and beyond,
+which will be sourced from the LLVM monorepo.)
  
  
 # Building Flang
@@ -110,7 +112,7 @@ Flang supports the following options here: `X86`, `PowerPC` and `AArch64`.
  
    if [[ ! -d llvm ]]; then
        git clone https://github.com/flang-compiler/llvm.git
-       (cd llvm && git checkout release_70)
+       (cd llvm && git checkout release_90)
    fi
  
    cd llvm
@@ -129,7 +131,7 @@ Flang supports the following options here: `X86`, `PowerPC` and `AArch64`.
  
    if [[ ! -d flang-driver ]]; then
        git clone https://github.com/flang-compiler/flang-driver.git
-       (cd flang-driver && git checkout release_70)
+       (cd flang-driver && git checkout release_90)
    fi
  
    # Use local GCC to bootstrap flang-driver
@@ -147,7 +149,7 @@ Flang supports the following options here: `X86`, `PowerPC` and `AArch64`.
  
    if [[ ! -d openmp ]]; then
        git clone https://github.com/llvm-mirror/openmp.git
-       (cd openmp && git checkout release_70)
+       (cd openmp && git checkout release_90)
    fi
  
    cd openmp
