@@ -1,18 +1,18 @@
 We build Flang on Intel x86-64 and OpenPOWER hardware running either Ubuntu or
 Red Hat.
- 
+
 # Prerequisites
- 
+
 Building LLVM requires a fairly modern compiler toolchain and CMake, check
 [Getting started with LLVM][llvm-tools]
 and
 [Building LLVM with CMake][llvm-cmake]
 for the full list of tools required to build flang.
- 
+
 # Dependencies
- 
+
 Flang depends on forks of clang and llvm.
- 
+
 The clang fork, `flang-compiler/flang-driver`, has been modified to support
 compilation of Fortran files, Fortran-specific command-line options, and
 the flang toolchain.
@@ -22,30 +22,29 @@ debug metadata specific to Fortran.  It also may contain bug fixes that
 have been exposed by flang but have not yet been fixed in the llvm repository.
  
 The latest supported LLVM version is 9.0.
-(We're working on a separate process for LLVM 10 and beyond,
-which will be sourced from the LLVM monorepo.)
- 
+
+Starting with LLVM 10.0, all modifications to clang and llvm are made in
+the fork of the monorepo, `flang-compiler/classic-flang-llvm-project`.
  
 # Building Flang
  
 Flang is built outside of the llvm source tree.
- 
+
 Most people find it easiest to build LLVM and the flang-driver with `gcc` and `g++`,
 and then build OpenMP, libpgmath and flang with `clang` and `clang++`.
- 
+
 The Linux command-line examples below will install
 everything into a custom location.
 To install to a standard system location, remove the references to
 `INSTALL_PREFIX` and `-DCMAKE_INSTALL_PREFIX` in the `cmake` commands below.
 
-
 ## CMake variables used to build flang
- 
+
 ### CMAKE_INSTALL_PREFIX
 To specify a custom install location, in each step below
 add `-DCMAKE_INSTALL_PREFIX=<INSTALL_PREFIX>`
 to every CMake command.
- 
+
 If you use `CMAKE_INSTALL_PREFIX` in any step, you must use the same
 `CMAKE_INSTALL_PREFIX` in every step.
  
@@ -103,8 +102,10 @@ Flang supports the following options here: `X86`, `PowerPC` and `AArch64`.
    to the `CMAKE_OPTIONS`.
 
    Not all variables are used in every build,
-   so you may seem some warnings about unused definitions.
- 
+   so you may see some warnings about unused definitions.
+
+1. If you would like to build Flang on LLVM 10.0 or newer, skip ahead to step 6.
+
 1. Get Flang LLVM, build and install it according to [instructions][llvm-cmake].
    Here is a `build-llvm.sh` script (using gcc and g++ to bootstrap LLVM):
    ```
@@ -158,7 +159,26 @@ Flang supports the following options here: `X86`, `PowerPC` and `AArch64`.
    make
    sudo make install
    ```
+    Skip the next step to continue building libpgmath and flang.
+
+1. To build flang on top of LLVM 10, get the llvm-project fork, build and install it.
+   Here is a `build-llvm-project.sh` script (using gcc and g++ to bootstrap the toolchain):
+   ```
+   . setup.sh
  
+   if [[ ! -d classic-flang-llvm-project ]]; then
+       git clone https://github.com/flang-compiler/classic-flang-llvm-project.git
+       (cd classic-flang-llvm-project && git checkout release_100)
+   fi
+ 
+   # Use local GCC to bootstrap the toolchain.
+   cd classic-flang-llvm-project
+   mkdir -p build && cd build
+   cmake $CMAKE_OPTIONS -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DLLVM_ENABLE_CLASSIC_FLANG=ON ..
+   make
+   sudo make install
+   ```
+
 1. Get the flang source code and build libpgmath and flang.
    Here's a sample `build-flang.sh` script (using clang to build).
    The script first builds libpgmath, and then builds flang.
@@ -181,7 +201,7 @@ Flang supports the following options here: `X86`, `PowerPC` and `AArch64`.
  
    cd flang
    mkdir -p build && cd build
-   cmake $CMAKE_OPTIONS ..
+   cmake $CMAKE_OPTIONS -DFLANG_LLVM_EXTENSIONS=ON ..
    make
    sudo make install
    ```
