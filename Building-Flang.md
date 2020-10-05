@@ -205,7 +205,8 @@ Flang supports the following options here: `X86`, `PowerPC` and `AArch64`.
    make
    sudo make install
    ```
-   To build the the HTML documentation with Sphinx and Doxygen, add `-DLLVM_INCLUDE_DOCS=ON` or `-DFLANG_INCLUDE_DOCS=ON` to the `cmake` command when building Flang.
+   To build the HTML documentation with Sphinx, add `-DLLVM_INCLUDE_DOCS=ON` or `-DFLANG_INCLUDE_DOCS=ON` to the `cmake` command when building Flang.
+   To also build an annotated index of the source code with Doxygen, add `-DLLVM_ENABLE_DOXYGEN=ON` as well.
  
 [llvm-cmake]: http://llvm.org/docs/CMake.html
 [llvm-tools]: http://llvm.org/docs/GettingStarted.html#host-c-toolchain-both-compiler-and-standard-library
