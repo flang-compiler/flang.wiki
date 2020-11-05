@@ -174,7 +174,7 @@ Flang supports the following options here: `X86`, `PowerPC` and `AArch64`.
    # Use local GCC to bootstrap the toolchain.
    cd classic-flang-llvm-project
    mkdir -p build && cd build
-   cmake $CMAKE_OPTIONS -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DLLVM_ENABLE_CLASSIC_FLANG=ON ..
+   cmake $CMAKE_OPTIONS -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DLLVM_ENABLE_CLASSIC_FLANG=ON -DLLVM_ENABLE_PROJECTS="clang;openmp" ../llvm
    make
    sudo make install
    ```
