@@ -92,7 +92,8 @@ Flang supports the following options here: `X86`, `PowerPC` and `AArch64`.
        -DLLVM_CONFIG=$INSTALL_PREFIX/bin/llvm-config \
        -DCMAKE_CXX_COMPILER=$INSTALL_PREFIX/bin/clang++ \
        -DCMAKE_C_COMPILER=$INSTALL_PREFIX/bin/clang \
-       -DCMAKE_Fortran_COMPILER=$INSTALL_PREFIX/bin/flang \
+       -DCMAKE_Fortran_COMPILER=$INSTALL_PREFIX/bin/flang 
+       -DCMAKE_Fortran_COMPILER_ID=Flang \
        -DLLVM_TARGETS_TO_BUILD=X86"
    ```
    To build flang with OpenMP target offload support (LLVM 7.0 and higher), add
