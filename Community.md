@@ -46,18 +46,21 @@ To that end, a group of individuals and organizations have volunteered to test a
 
 Current volunteers (reviewers) and their commitments:
 
-* Shivarama Rao, AMD, for X86_64 testing
-* Kiran Chandramohan, Arm, for aarch64 testing
-* Gary Klimowicz, NVIDIA, for ppc64le testing
+* Shivarama Rao, Sourabh Singh Tomar, AMD, for X86_64 testing
+* Kiran Chandramohan, Pawel Osmialowski, Arm, for AArch64 testing
+* Bryan Chan, Huawei, for AArch64 testing
+* Xoviat, Adam Kallai, for Windows testing
 
 If you would like to volunteer to review pull requests,
 please submit your request to the _flang-dev_ email list.
 
 Current gatekeepers:
 
-* Gary Klimowicz, David Parks and Steve Scalpone, NVIDIA
-* Kiran Chandramohan and Rich Barton, Arm
-* Shivaram Rao, AMD
+* Mark Leir, David Parks and Steve Scalpone, NVIDIA
+* Kiran Chandramohan, Pawel Osmialowski and Rich Barton, Arm
+* Bryan Chan, Huawei
+* Shivarama Rao, AMD
+* Gary Klimowicz
 
 Gatekeepers are chosen based on their involvement in flang development.
 If you would like to be a gatekeeper, please submit your request to _flang-dev_.
@@ -84,12 +87,14 @@ because of restrictions on the test suites.
 4. Volunteer testers and reviewers offer feedback on the PR
 in the GitHub discussion on the pull request.
 
-5. Even for the most trivial patch,
+5. For all patches (with a few exceptions),
 at least two volunteers must apply the patch,
 run their internal tests,
 and give feedback on the patch.
 The patch should be run on at least
-Arm, x86 and OpenPOWER on LLVM 9.0.
+AArch64, X86_64 on one of the supported LLVM versions. Exceptions include the following,
+i. Only one review is required for CI changes, NFC non-code changes, testcases.
+ii. For Windows PRs two reviews (one from a Windows reviewer) are required and CI should pass.
 
 6. When two reviewers complete their testing and approve the patch,
 a gatekeeper can merge the patch.
