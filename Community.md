@@ -57,7 +57,7 @@ please submit your request to the _flang-dev_ email list.
 
 Current gatekeepers:
 
-* Mark Leir, David Parks and Steve Scalpone, NVIDIA
+* Mark Leair, David Parks and Steve Scalpone, NVIDIA
 * Kiran Chandramohan, Pawel Osmialowski and Rich Barton, Arm
 * Bryan Chan, Huawei
 * Shivarama Rao, AMD
