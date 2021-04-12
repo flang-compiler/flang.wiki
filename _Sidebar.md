@@ -2,6 +2,8 @@
 
 [About Flang](https://github.com/flang-compiler/flang/wiki/About-Flang)
 
+[Intro Flang](https://github.com/flang-compiler/flang/wiki/Introduction-Flang)
+
 [Building Flang](https://github.com/flang-compiler/flang/wiki/Building-Flang)
 
 [Using Flang](https://github.com/flang-compiler/flang/wiki/Using-Flang)
