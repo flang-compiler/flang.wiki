@@ -49,7 +49,7 @@ Current volunteers (reviewers) and their commitments:
 * Shivarama Rao, Sourabh Singh Tomar, AMD, for X86_64 testing
 * Kiran Chandramohan, Pawel Osmialowski, Arm, for AArch64 testing
 * Bryan Chan, Huawei, for AArch64 testing
-* Xoviat, Adam Kallai, for Windows testing
+* Xoviat, Adam Kallai, Isuru Fernando for Windows testing
 * Michal Paszta, Mobica/Arm
 
 If you would like to volunteer to review pull requests,
