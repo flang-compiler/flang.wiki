@@ -46,7 +46,7 @@ To that end, a group of individuals and organizations have volunteered to test a
 
 Current volunteers (reviewers) and their commitments:
 
-* Shivarama Rao, Sourabh Singh Tomar, AMD, for X86_64 testing
+* Shivarama Rao, AMD, for X86_64 testing
 * Kiran Chandramohan, Pawel Osmialowski, Arm, for AArch64 testing
 * Bryan Chan, Huawei, for AArch64 testing
 * Xoviat, Adam Kallai, Isuru Fernando for Windows testing
