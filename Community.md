@@ -1,15 +1,14 @@
-## Mailing lists
+## Mailing List and Chat Channel
 
-We have an LLVM-sponsored _flang-dev_ email list for Flang.
-This is used both for the LLVM flang and the "Classic" flang compiler:
+We have an LLVM-sponsored _flang-dev_ mailing list for Flang:
 
-https://lists.llvm.org/cgi-bin/mailman/listinfo/flang-dev.
+https://lists.llvm.org/cgi-bin/mailman/listinfo/flang-dev
 
-To identify emails related to classic Flang,
-use
+It is used for both [LLVM Flang](https://flang.llvm.org/docs/) and the "classic" Flang compiler hosted in this repository.
+To identify emails related to Classic Flang, use the prefix `[ClassicFlang]` in the email subjects.
 
-We have a flang-compiler channel on Slack.
-Here's the invitation link:
+We have a _flang-compiler_ channel on Slack.
+Here is the invitation link:
 
 https://join.slack.com/t/flang-compiler/shared_invite/zt-2pcn51lh-VrRQL_YUOkxA_1CEfMGQhw
 
@@ -20,10 +19,8 @@ Please submit bugs and requests for enhancements via the
 
 ## Contributing Code
 
-The Flang project is licensed under the
-"Apache 2.0 with LLVM Exception" license.
-Details of the LLVM licensing
-and structure of the new file headers can be found here:
+The Flang project is licensed under the "Apache 2.0 with LLVM Exception" license.
+Details of the LLVM licensing and structure of the new file headers can be found here:
 
 * https://llvm.org/foundation/relicensing/
 
@@ -38,9 +35,19 @@ Files submitted to Flang should include the standard LLVM header, similar to thi
 //===----------------------------------------------------------------------===//
 ```
 
+Conformance to the [LLVM Coding Standards](https://llvm.org/docs/CodingStandards.html) is encouraged, but not mandatory.
+In particular, the style of function declarations is kept consistent with historical code.
+Users of `clang-format` may try formatting new patches using the following options:
+```
+BasedOnStyle: LLVM
+AlwaysBreakAfterDefinitionReturnType: TopLevel
+BreakBeforeBraces: WebKit
+SortIncludes: false
+```
 
-## The Pull Request Process
-The goal of the Flang Community Pull Request Process is to ensure that only well-tested patches are incorporated into the github.com/flang-compiler/flang master branch. Most Fortran tests, benchmarks, and applications are proprietary, and therefore are not part of the flang public test suite, and these are the tests that need to be run in order to continue to maintain the quality of flang.
+## Pull Request Process
+
+The goal of the Flang Community Pull Request Process is to ensure that only well-tested patches are incorporated into [the master branch](https://github.com/flang-compiler/flang). Most Fortran tests, benchmarks, and applications are proprietary, and therefore are not part of the public Flang test suite, but these are the tests that need to be run in order to continue to maintain the quality of flang.
 
 To that end, a group of individuals and organizations have volunteered to test and discuss pull requests. The process allows just two assenting votes before a gatekeeper is allowed to merge a pull request into the master branch.
 
@@ -63,7 +70,7 @@ Current gatekeepers:
 * Shivarama Rao, AMD
 * Gary Klimowicz
 
-Gatekeepers are chosen based on their involvement in flang development.
+Gatekeepers are chosen based on their involvement in Flang development.
 If you would like to be a gatekeeper, please submit your request to _flang-dev_.
 
 The process:
@@ -92,13 +99,18 @@ in the GitHub discussion on the pull request.
 at least two volunteers must apply the patch,
 run their internal tests,
 and give feedback on the patch.
-The patch should be run on at least
-AArch64, X86_64 on one of the supported LLVM versions. Exceptions include the following,
-i. Only one review is required for CI changes, NFC non-code changes, testcases.
-ii. For Windows PRs two reviews (one from a Windows reviewer) are required and CI should pass.
+The patch should be tested on at least AArch64 and X86_64,
+on one of the supported LLVM versions. Exceptions include the following:
+    (a) Only one review is required for CI changes, NFC non-code changes, testcases.
+    (b) For Windows PRs two reviews (one from a Windows reviewer) are required and CI should pass.
 
 6. When two reviewers complete their testing and approve the patch,
 a gatekeeper can merge the patch.
 Note that a gatekeeper is not mandated to merge a patch
 at this point if the discussion and consensus process
 has not run its course.
+
+7. If a patch has received one approval, but has waited for more than two weeks for a second approval,
+the owner can submit a motion, via email or Slack, to merge the patch with only one approval.
+If no further review comment is received within two weeks after the motion, a gatekeeper can merge the patch.
+This provision helps ensure that pull requests do not get stuck in the review process for too long.
