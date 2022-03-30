@@ -105,12 +105,17 @@ on one of the supported LLVM versions. Exceptions include the following:
     (b) For Windows PRs two reviews (one from a Windows reviewer) are required and CI should pass.
 
 6. When two reviewers complete their testing and approve the patch,
-a gatekeeper can merge the patch.
+a gatekeeper (usually one from the same organization as the patch owner) can merge the patch.
 Note that a gatekeeper is not mandated to merge a patch
 at this point if the discussion and consensus process
 has not run its course.
 
-7. If a patch has received one approval, but has waited for more than two weeks for a second approval,
+7. Reviewers who feel that they are not familiar with the subject matter of a pull request,
+or cannot give the PR proper attention in a timely manner,
+should remove themselves from the list of reviewers of the PR,
+or delegate the review request to another more knowledgeable person if possible.
+
+8. If a patch has received one approval, but has waited for more than two weeks for a second approval,
 the owner can submit a motion, via email or Slack, to merge the patch with only one approval.
 If no further review comment is received within two weeks after the motion, a gatekeeper can merge the patch.
 This provision helps ensure that pull requests do not get stuck in the review process for too long.
