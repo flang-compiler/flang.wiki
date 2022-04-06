@@ -57,7 +57,6 @@ Current volunteers (reviewers) and their commitments:
 * Kiran Chandramohan, Pawel Osmialowski, Arm, for AArch64 testing
 * Bryan Chan, Huawei, for AArch64 testing
 * Xoviat, Adam Kallai, Isuru Fernando for Windows testing
-* Michal Paszta, Mobica/Arm
 
 If you would like to volunteer to review pull requests,
 please submit your request to the _flang-dev_ email list.
