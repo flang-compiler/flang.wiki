@@ -16,7 +16,9 @@ The fork has been modified to support compilation of Fortran files with the Clas
 Fortran-specific command-line options and debug metadata, and may contain bug fixes that have been exposed by
 Classic Flang but have not yet been fixed in the upstream LLVM project.
 
-The latest supported LLVM version is 10.0.
+The `master` branch of Classic Flang is compatible with the `release_15x` branch of classic-flang-llvm-project.
+If you require the `release_14x` branch (or older branches) of classic-flang-llvm-project for some reason,
+check out the `legacy` branch of Classic Flang.
  
 # Building Classic Flang
  
@@ -63,6 +65,7 @@ For example, to build only for X86 processors, add this CMake option:
 Flang supports the following options here: `X86`, `PowerPC` and `AArch64`.
  
 ## Step-by-step instructions
+
 1. Create a build directory and define the CMake variables you will need.
    In the examples below, we'll assume you want to install in the `install`
    directory of wherever you will do the builds.
