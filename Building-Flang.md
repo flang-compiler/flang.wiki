@@ -1,5 +1,8 @@
-We build Classic Flang on Intel x86-64 and OpenPOWER hardware running either Ubuntu or
-Red Hat.
+We build Classic Flang on Intel/AMD x86-64, AArch64 and OpenPOWER hardware running either Ubuntu or
+Red Hat. 
+
+Note: The Classic Flang project predates the llvm/flang (f18) project and it cannot be enabled and
+used together with llvm/flang.
 
 # Prerequisites
 
@@ -14,7 +17,8 @@ for the full list of tools required to build Classic Flang.
 Classic Flang depends on [a fork of the LLVM project](https://github.com/flang-compiler/classic-flang-llvm-project/).
 The fork has been modified to support compilation of Fortran files with the Classic Flang toolchain, as well as
 Fortran-specific command-line options and debug metadata, and may contain bug fixes that have been exposed by
-Classic Flang but have not yet been fixed in the upstream LLVM project.
+Classic Flang but have not yet been fixed in the upstream LLVM project. The fork should be built with the 
+`-DLLVM_ENABLE_CLASSIC_FLANG=ON` option.
 
 The `master` branch of Classic Flang is compatible with the `release_15x` branch of classic-flang-llvm-project.
 If you require the `release_14x` branch (or older branches) of classic-flang-llvm-project for some reason,
