@@ -20,7 +20,7 @@ Fortran-specific command-line options and debug metadata, and may contain bug fi
 Classic Flang but have not yet been fixed in the upstream LLVM project. The fork should be built with the 
 `-DLLVM_ENABLE_CLASSIC_FLANG=ON` option.
 
-The `master` branch of Classic Flang is compatible with the `release_15x` branch of classic-flang-llvm-project.
+The `master` branch of Classic Flang is compatible with the `release_15x` branch (and newer branches) of classic-flang-llvm-project.
 If you require the `release_14x` branch (or older branches) of classic-flang-llvm-project for some reason,
 check out the `legacy` branch of Classic Flang.
  
@@ -29,7 +29,10 @@ check out the `legacy` branch of Classic Flang.
 Classic Flang is built outside of the LLVM source tree.
 
 Most people find it easiest to build Clang, LLVM, and OpenMP with `gcc` and `g++`,
-and then build libpgmath and flang with `clang` and `clang++`.
+and then build libpgmath and flang with the just-built `clang` and `clang++`.
+During the build process, `flang` will be installed as a symbolic link to `clang`,
+and it will be used to compile the Classic Flang runtime libraries.
+A pre-existing Fortran compiler is not needed.
 
 The Linux command-line examples below will install
 everything into a custom location.
@@ -46,27 +49,28 @@ to every CMake command.
 If you use `CMAKE_INSTALL_PREFIX` in any step, you must use the same
 `CMAKE_INSTALL_PREFIX` in every step.
  
-When using a custom install location, you must make sure that the bin directory
-is on your PATH when building and running flang.
+When using a custom install location, you must make sure that the `bin` directory
+is on your search path when building and running Classic Flang.
  
-### LLVM_CONFIG
-If `llvm-config` is not in your search path, specify
-`LLVM_CONFIG=<INSTALL_PREFIX>/bin/llvm-config`
-so CMake can find it.
- 
+### LLVM_MAIN_SRC_DIR
+If you want to run Classic Flang regression tests, you must specify the LLVM
+source directory for the Classic Flang build by specifying
+`-DLLVM_MAIN_SRC_DIR=<PATH_TO_CLASSIC_FLANG_LLVM_PROJECT>/llvm/`.
+
 ### CMAKE_C_COMPILER, CMAKE_CXX_COMPILER and CMAKE_Fortran_COMPILER
-If the C, C++ or Fortran compilers are not in your path,
-specify something like:
+If you use a custom install location, and the `bin` directory in that location is not on your search path,
+when building Classic Flang you must specify the locations of `clang`, `clang++`, and `flang` with
 `-DCMAKE_CXX_COMPILER=<INSTALL_PREFIX>/bin/clang++`,
 `-DCMAKE_C_COMPILER=<INSTALL_PREFIX>/bin/clang`, and
 `-DCMAKE_Fortran_COMPILER=<INSTALL_PREFIX>/bin/flang`.
 
 ### LLVM_TARGETS_TO_BUILD
 Specifying specific targets to build LLVM and Classic Flang for can speed up your builds.
-For example, to build only for X86 processors, add this CMake option:
-`-DLLVM_TARGETS_TO_BUILD=X86"`
- 
-Flang supports the following options here: `X86`, `PowerPC` and `AArch64`.
+For example, to build only for X86 processors, add the `-DLLVM_TARGETS_TO_BUILD=X86` CMake option.
+Classic Flang supports `X86`, `PowerPC` and `AArch64`.
+
+Note that while LLVM can be built to support multiple targets simultaneously,
+the Classic Flang frontend and runtime libraries only support one target at a time.
  
 ## Step-by-step instructions
 
@@ -95,11 +99,8 @@ Flang supports the following options here: `X86`, `PowerPC` and `AArch64`.
        -DCMAKE_Fortran_COMPILER_ID=Flang \
        -DLLVM_TARGETS_TO_BUILD=X86"
    ```
-   To build flang with OpenMP target offload support (LLVM 7.0 and higher), add
-   ```
-       -DFLANG_OPENMP_GPU_NVIDIA=ON
-   ```
-   to the `CMAKE_OPTIONS`.
+   To build Classic Flang with experimental and unsupported OpenMP target offload functionality,
+   add `-DFLANG_OPENMP_GPU_NVIDIA=ON` to `CMAKE_OPTIONS`.
 
    Not all variables are used in every build,
    so you may see some warnings about unused definitions.
