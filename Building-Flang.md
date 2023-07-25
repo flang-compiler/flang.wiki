@@ -39,7 +39,7 @@ everything into a custom location.
 To install to a standard system location, remove the references to
 `INSTALL_PREFIX` and `-DCMAKE_INSTALL_PREFIX` in the `cmake` commands below.
 
-## CMake variables used to build Classic Flang
+## CMake variables used when building Classic Flang
 
 ### CMAKE_INSTALL_PREFIX
 To specify a custom install location, in each step below
@@ -149,5 +149,42 @@ the Classic Flang frontend and runtime libraries only support one target at a ti
    to the `cmake` command when building Classic Flang.
    To also build an annotated index of the source code with Doxygen, add `-DLLVM_ENABLE_DOXYGEN=ON` as well.
  
-[llvm-cmake]: http://llvm.org/docs/CMake.html
-[llvm-tools]: http://llvm.org/docs/GettingStarted.html#host-c-toolchain-both-compiler-and-standard-library
+   [llvm-cmake]: http://llvm.org/docs/CMake.html
+   [llvm-tools]: http://llvm.org/docs/GettingStarted.html#host-c-toolchain-both-compiler-and-standard-library
+
+1. Try building a hello-world program with your newly installed Classic Flang compiler. Save this file into `hello.f90`:
+   ```fortran
+   program hello
+     print *, "hello world"
+   end program
+   ```
+   To compile the program, issue this command:
+   ```sh
+   $INSTALL_PREFIX/bin/flang hello.f90 -o hello.exe
+   ```
+   Running the program should succeed, e.g.
+   ```
+   $ ./hello.exe
+   hello world
+   ```
+   If running the program fails with `error while loading shared libraries: libflang.so`,
+   then you have probably installed the compiler in a custom location, instead of a system directory such as `/usr/local`.
+   In this case, export `LD_LIBRARY_PATH` to point to your toolchain, then try again, e.g.
+   ```
+   $ export LD_LIBRARY_PATH=$INSTALL_PREFIX/lib
+   $ ./hello.exe
+   hello world
+   ```
+
+## Using the build scripts
+
+The flang and classic-flang-llvm-project repositories contain build scripts that
+our GitHub workflows use to build and test the compiler (`scripts/build_flang.py` and
+`scripts/build_llvm_project.py`, respectively). You can use these scripts instead of
+the step-by-step instructions above or writing your own scripts. You should run
+`build_llvm_project.py` in the classic-flang-llvm-project clone first and, after
+Clang/LLVM have been installed successfully, run `build_flang.py` in the flang clone.
+Remember to use the same install prefix (`-p` option) in both cases, and for `build_flang.py`,
+add the `-l` option to point to the LLVM source directory. Running the scripts
+with `--help` will list the available options. For an example of how the scripts are used,
+see [.github/workflows/flang-test.yml](https://github.com/flang-compiler/classic-flang-llvm-project/blob/release_16x/.github/workflows/flang-tests.yml).
