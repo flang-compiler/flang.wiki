@@ -75,24 +75,21 @@ the Classic Flang frontend and runtime libraries only support one target at a ti
 ## Step-by-step instructions
 
 1. Create a build directory and define the CMake variables you will need.
-   In the examples below, we'll assume you want to install in the `install`
+   In the examples below, we will assume that you want to install in the `install`
    directory of wherever you will do the builds.
 
-   ```
+   ```sh
    cd /where/you/want/to/build/flang
    mkdir install
    ```
 
-   Here's a sample `setup.sh` that the
-   other build scripts can use.
-   We specify a custom installation location
-   and that we generally want to build for X86 with clang.
-   ```
+   Here is a sample `setup.sh` that the other build scripts can use to define common variables.
+   We specify a custom installation location, and indicate that we want to build for X86 with clang.
+   ```sh
    INSTALL_PREFIX=`pwd`/install
  
    # Targets to build should be one of: X86 PowerPC AArch64
    CMAKE_OPTIONS="-DCMAKE_INSTALL_PREFIX=$INSTALL_PREFIX \
-       -DLLVM_CONFIG=$INSTALL_PREFIX/bin/llvm-config \
        -DCMAKE_CXX_COMPILER=$INSTALL_PREFIX/bin/clang++ \
        -DCMAKE_C_COMPILER=$INSTALL_PREFIX/bin/clang \
        -DCMAKE_Fortran_COMPILER=$INSTALL_PREFIX/bin/flang 
@@ -107,11 +104,11 @@ the Classic Flang frontend and runtime libraries only support one target at a ti
 
 1. Clone the llvm-project fork, build and install it (including Clang and OpenMP).
    Here is a `build-llvm-project.sh` script (using gcc and g++ to bootstrap the toolchain):
-   ```
+   ```sh
    . setup.sh
  
    if [[ ! -d classic-flang-llvm-project ]]; then
-       git clone -b release_100 https://github.com/flang-compiler/classic-flang-llvm-project.git
+       git clone -b release_16x https://github.com/flang-compiler/classic-flang-llvm-project.git
    fi
  
    cd classic-flang-llvm-project
@@ -123,13 +120,13 @@ the Classic Flang frontend and runtime libraries only support one target at a ti
    ```
 
 1. Clone the flang repository, and build libpgmath and flang.
-   Here's a sample `build-flang.sh` script (using clang to build).
-   The script first builds libpgmath, and then builds flang.
+   Here's a sample `build-flang.sh` script (using `clang` to build).
+   The script first builds libpgmath, and then builds the Classic Flang
+   frontend and runtime libraries.
  
-   Note that libpgmath on x86 requires
-   a toolchain that understands AVX-512 instructions,
-   such as gcc 7.2 or clang.
-   ```
+   Note that libpgmath on x86 requires a toolchain that understands
+   AVX-512 instructions, such as gcc 7.2 or clang.
+   ```sh
    . setup.sh
  
    if [[ ! -d flang ]]; then
