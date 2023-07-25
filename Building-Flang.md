@@ -165,7 +165,7 @@ the Classic Flang frontend and runtime libraries only support one target at a ti
    Running the program should succeed, e.g.
    ```
    $ ./hello.exe
-   hello world
+    hello world
    ```
    If running the program fails with `error while loading shared libraries: libflang.so`,
    then you have probably installed the compiler in a custom location, instead of a system directory such as `/usr/local`.
@@ -173,7 +173,7 @@ the Classic Flang frontend and runtime libraries only support one target at a ti
    ```
    $ export LD_LIBRARY_PATH=$INSTALL_PREFIX/lib
    $ ./hello.exe
-   hello world
+    hello world
    ```
 
 ## Using the build scripts
