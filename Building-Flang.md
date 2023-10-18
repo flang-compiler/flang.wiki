@@ -12,6 +12,11 @@ and
 [Building LLVM with CMake][llvm-cmake]
 for the full list of tools required to build Classic Flang.
 
+On a typical Ubuntu system, the build dependencies can be installed with the following command:
+```sh
+sudo apt-get install build-essential cmake ccache git libffi-dev libtinfo-dev zlib1g-dev zstd
+```
+
 # Dependencies
 
 Classic Flang depends on [a fork of the LLVM project](https://github.com/flang-compiler/classic-flang-llvm-project/).
