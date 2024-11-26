@@ -193,3 +193,32 @@ Remember to use the same install prefix (`-p` option) in both cases, and for `bu
 add the `-l` option to point to the LLVM source directory. Running the scripts
 with `--help` will list the available options. For an example of how the scripts are used,
 see [.github/workflows/flang-test.yml](https://github.com/flang-compiler/classic-flang-llvm-project/blob/release_16x/.github/workflows/flang-tests.yml).
+
+## Building a cross-compiler
+
+With the latest `classic-flang-llvm-project/release_19x` branch and `flang/master` branch,
+it is possible to build Classic Flang as a cross-compiler with the build scripts (currently,
+only the bash version of the scripts). First, you need to build classic-flang-llvm-project
+with the required backends and specify the target triple(s) you wish to cross-compile for, e.g.
+
+```sh
+cd classic-flang-llvm-project
+./build-llvm-project.sh -t 'X86;AArch64;RISCV' -p $HOME/install -c -i \
+    -X "aarch64-unknown-linux-gnu;riscv64-unknown-linux-gnu"
+```
+
+Then you can build Classic Flang, once for each target triple you wish to support, e.g.
+```sh
+cd flang
+./build-flang.sh -t AArch64 -b ./build.aarch64 -p $HOME/install \
+    -l $HOME/classic-flang-llvm-project/llvm \
+    -o $HOME/install/bin/llvm-config \
+    -x "-DLLVM_FLANG_CPU_TARGET=cortex-a75"
+    -X aarch64-unknown-linux-gnu
+
+./build-flang.sh -t RISCV -b ./build.riscv64 -p $HOME/install \
+    -l $HOME/classic-flang-llvm-project/llvm \
+    -o $HOME/install/bin/llvm-config \
+    -X riscv64-unknown-linux-gnu
+```
+Currently, `LLVM_FLANG_CPU_TARGET` must be defined for the AArch64 build, because otherwise it defaults to using the compiler flag `-mcpu=native` which is illegal on X86.
