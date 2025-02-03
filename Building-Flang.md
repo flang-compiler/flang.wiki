@@ -198,9 +198,17 @@ see [.github/workflows/flang-test.yml](https://github.com/flang-compiler/classic
 
 With the latest `classic-flang-llvm-project/release_19x` branch and `flang/master` branch,
 it is possible to build Classic Flang as a cross-compiler with the build scripts (currently,
-only the bash version of the scripts). First, you need to build classic-flang-llvm-project
-with the required backends and specify the target triple(s) you wish to cross-compile for, e.g.
+only the bash version of the scripts). You will need a Linux
+["sysroot"](https://www.baeldung.com/linux/sysroot) for the architectures of interest, in
+order for the build to access essential system headers and libraries when cross-compiling
+the compiler runtime libraries; on Ubuntu, the sysroots (e.g. for AArch64 and RISC-V) can
+be installed with a command like this:
+```sh
+sudo apt install gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu
+```
 
+First, you need to build classic-flang-llvm-project with the required backends and specify
+the target triple(s) you wish to cross-compile for, e.g.
 ```sh
 cd classic-flang-llvm-project
 ./build-llvm-project.sh -t 'X86;AArch64;RISCV' -p $HOME/install -c -i \
